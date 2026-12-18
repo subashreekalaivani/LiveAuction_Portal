@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#dc2626">
+  <title>LiveAuction | Real-time bidding</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#dashboard"><span class="brand-mark">L</span><span>live<span class="brand-light">auction</span><small>THE LIVE MARKETPLACE</small></span></a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="side-nav">
+        <a class="nav-link active" href="#dashboard" data-page="dashboard"><span>▦</span> Dashboard</a>
+        <a class="nav-link" href="#auction" data-page="auction"><span>◉</span> Live auction <i class="live-dot"></i></a>
+        <a class="nav-link" href="#schedule" data-page="schedule"><span>▤</span> Auction schedule</a>
+        <a class="nav-link" href="#my-bids" data-page="my-bids"><span>♧</span> My bids</a>
+        <a class="nav-link" href="#register" data-page="register"><span>＋</span> Bidder registration</a>
+        <div class="side-label side-label-spaced">MANAGEMENT</div>
+        <a class="nav-link" href="#chat" data-page="chat"><span>▱</span> Live chat <b class="nav-count" id="chatCount">3</b></a>
+        <a class="nav-link" href="#admin" data-page="admin"><span>⚙</span> Admin panel</a>
+        <a class="nav-link" href="#reports" data-page="reports"><span>▥</span> Reports</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card"><div class="help-icon">✦</div><strong>Need a hand?</strong><p>Explore the demo and discover how live bidding works.</p><a href="#auction" data-page="auction">Explore auction →</a></div>
+        <div class="profile-mini"><div class="avatar">S</div><div><strong id="sideUser">Suba Shree</strong><small>Bidder account</small></div><span class="more">•••</span></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+        <div class="breadcrumb">Workspace <span>/</span> <strong id="pageCrumb">Dashboard</strong></div>
+        <div class="top-actions"><div class="search-box"><span>⌕</span><input id="globalSearch" placeholder="Search auctions..." aria-label="Search auctions"></div><button class="icon-btn" id="themeBtn" title="Toggle dark mode">☾</button><button class="icon-btn notification-btn" id="notificationBtn" title="Notifications">♧<i></i></button><div class="top-avatar" id="topAvatar">S</div></div>
+      </header>
+
+      <div class="content">
+        <section class="page active" id="page-dashboard">
+          <div class="welcome-row"><div><div class="eyebrow"><span class="live-dot"></span> MARKETPLACE IS LIVE</div><h1>Good morning, <span id="welcomeName">Suba</span> 👋</h1><p class="muted">Discover exceptional finds and make your next winning bid.</p></div><button class="primary-btn" data-go="auction">◉ &nbsp; Enter live auction</button></div>
+          <div class="stat-grid">
+            <article class="stat-card"><div class="stat-top"><span>Active auctions</span><span class="stat-icon red">◉</span></div><strong id="activeStat">08</strong><small><span class="up">↗ 12%</span> from last week</small></article>
+            <article class="stat-card"><div class="stat-top"><span>Total bids placed</span><span class="stat-icon orange">♧</span></div><strong id="bidsStat">1,284</strong><small><span class="up">↗ 8.4%</span> from last week</small></article>
+            <article class="stat-card"><div class="stat-top"><span>Registered bidders</span><span class="stat-icon purple">♙</span></div><strong id="biddersStat">356</strong><small><span class="up">↗ 16%</span> from last week</small></article>
+            <article class="stat-card"><div class="stat-top"><span>Lots closing soon</span><span class="stat-icon green">◷</span></div><strong id="closingStat">03</strong><small>Within the next hour</small></article>
+          </div>
+          <div class="section-heading"><div><h2>Featured live auctions <span class="live-pill">● LIVE NOW</span></h2><p class="muted">A handpicked selection closing soon.</p></div><a class="text-link" href="#schedule" data-page="schedule">View schedule →</a></div>
+          <div class="auction-cards" id="auctionCards"></div>
+          <div class="bottom-grid">
+            <div class="panel"><div class="panel-heading"><div><h3>Recent bid activity</h3><p class="muted">Latest activity across the marketplace</p></div><a href="#my-bids" data-page="my-bids" class="text-link">View all</a></div><div id="activityList" class="activity-list"></div></div>
+            <div class="panel closing-panel"><div class="panel-heading"><div><h3>Coming up next</h3><p class="muted">Don't miss these auctions</p></div></div><div id="upcomingList"></div></div>
+          </div>
+        </section>
+
+        <section class="page" id="page-auction">
+          <div class="page-title-row"><div><div class="eyebrow"><span class="live-dot"></span> LIVE EVENT</div><h1>Live auction room</h1><p class="muted">Place your bid and be part of the action.</p></div><span class="live-pill large">● LIVE BIDDING</span></div>
+          <div class="auction-room-grid">
+            <div class="panel lot-panel"><div class="lot-image" id="lotImage"><span class="image-tag">FEATURED LOT</span><span class="lot-emoji" id="lotEmoji">⌚</span><button class="image-arrow" id="nextLot">↗</button></div><div class="lot-details"><div class="lot-category" id="lotCategory">COLLECTIBLES · LOT #001</div><h2 id="lotTitle">Vintage Chronograph Watch</h2><p class="muted" id="lotDescription">A beautifully preserved timepiece with timeless design and exceptional craftsmanship.</p><div class="lot-meta"><span>◉ Verified listing</span><span>♧ <b id="participantCount">24</b> watching</span></div></div></div>
+            <div class="panel bidding-panel"><div class="bid-head"><span class="live-pill">● LIVE</span><span class="lot-number" id="lotNumber">LOT 001 / 008</span></div><div class="timer-label">AUCTION ENDS IN</div><div class="countdown" id="countdown">04:32</div><div class="progress-track"><div id="timerProgress"></div></div><div class="current-bid-label">CURRENT HIGHEST BID</div><div class="current-price" id="currentPrice">₹ 48,500</div><div class="bidder-line"><div class="avatar small-avatar" id="leaderAvatar">A</div><span>Leading bidder <strong id="leaderName">Arjun K.</strong></span><span class="highest-tag">HIGHEST</span></div><div class="divider"></div><label class="input-label" for="bidAmount">Your bid amount (₹)</label><div class="bid-input-wrap"><span>₹</span><input type="number" id="bidAmount" min="1" step="500" placeholder="Enter your bid"><button id="placeBidBtn" class="primary-btn">Place bid ↗</button></div><div class="quick-bids"><span>Quick bid:</span><button data-increment="500">+ ₹500</button><button data-increment="1000">+ ₹1,000</button><button data-increment="2500">+ ₹2,500</button></div><p class="fine-print">By placing a bid, you agree to the auction terms and conditions.</p><div class="bid-history"><div class="panel-heading"><h3>Live bid history</h3><span class="muted" id="bidCount">0 bids</span></div><div id="bidHistory"></div></div></div>
+          </div>
+        </section>
+
+        <section class="page" id="page-schedule">
+          <div class="page-title-row"><div><h1>Auction schedule</h1><p class="muted">Explore ongoing and upcoming events.</p></div><div class="filter-pills"><button class="filter-btn active" data-filter="all">All auctions</button><button class="filter-btn" data-filter="active">Live now</button><button class="filter-btn" data-filter="upcoming">Upcoming</button></div></div>
+          <div class="panel table-panel"><div class="table-wrap"><table><thead><tr><th>AUCTION ITEM</th><th>STARTING PRICE</th><th>CURRENT BID</th><th>STATUS</th><th>ENDS / STARTS</th><th></th></tr></thead><tbody id="scheduleRows"></tbody></table></div></div>
+        </section>
+
+        <section class="page" id="page-my-bids">
+          <div class="page-title-row"><div><h1>My bids</h1><p class="muted">Keep track of your bidding activity and wins.</p></div><button class="outline-btn" id="myBidRefresh">↻ Refresh</button></div>
+          <div class="stat-grid compact-stats"><article class="stat-card"><span class="muted">Total bids</span><strong id="myTotalBids">0</strong></article><article class="stat-card"><span class="muted">Winning bids</span><strong id="myWinningBids">0</strong></article><article class="stat-card"><span class="muted">Outbid</span><strong id="myOutbid">0</strong></article></div>
+          <div class="panel table-panel"><div class="panel-heading"><h3>Your bidding history</h3><span class="muted">Saved on this device</span></div><div class="table-wrap"><table><thead><tr><th>ITEM</th><th>YOUR BID</th><th>DATE & TIME</th><th>STATUS</th></tr></thead><tbody id="myBidRows"></tbody></table></div></div>
+        </section>
+
+        <section class="page" id="page-register">
+          <div class="page-title-row"><div><h1>Bidder registration</h1><p class="muted">Create your bidder profile to participate in auctions.</p></div></div>
+          <div class="form-layout"><div class="panel form-panel"><div class="form-intro"><div class="form-icon">♙</div><h2>Join the bidding community</h2><p class="muted">Complete your details. This demo stores your profile in your browser only.</p></div><form id="registerForm"><div class="form-row"><div class="field"><label for="fullName">Full name</label><input id="fullName" required placeholder="Enter your full name"></div><div class="field"><label for="email">Email address</label><input id="email" type="email" required placeholder="you@example.com"></div></div><div class="form-row"><div class="field"><label for="phone">Phone number</label><input id="phone" type="tel" required pattern="[0-9+\-\s]{8,15}" placeholder="+91 98765 43210"></div><div class="field"><label for="city">City</label><input id="city" required placeholder="Your city"></div></div><label class="check-row"><input type="checkbox" required> I agree to the bidder terms and auction guidelines.</label><button class="primary-btn full-btn" type="submit">Create bidder account →</button></form></div><div class="registration-aside"><div class="aside-art">♛</div><h2>Every great find has a story.</h2><p>Register once and take part in exciting auctions, follow your favourite lots and compete in real time.</p><div class="aside-points"><span>✓ &nbsp; Free bidder registration</span><span>✓ &nbsp; Track all your bids</span><span>✓ &nbsp; Get auction notifications</span></div></div></div>
+        </section>
+
+        <section class="page" id="page-chat">
+          <div class="page-title-row"><div><h1>Live auction chat</h1><p class="muted">Connect with other bidders during the event.</p></div><span class="live-pill">● ROOM ACTIVE</span></div>
+          <div class="panel chat-panel"><div class="chat-top"><div class="avatar">L</div><div><strong>Live room discussion</strong><small><span class="live-dot"></span> 18 participants online</small></div><span class="chat-lot">Vintage Chronograph · Lot #001</span></div><div class="chat-messages" id="chatMessages"></div><form id="chatForm" class="chat-compose"><input id="chatInput" maxlength="180" placeholder="Write a message..." autocomplete="off" required><button class="primary-btn" type="submit">Send ↗</button></form></div>
+        </section>
+
+        <section class="page" id="page-admin">
+          <div class="page-title-row"><div><h1>Admin control room</h1><p class="muted">Manage demo auctions and monitor bidding activity.</p></div><span class="admin-badge">⚙ ADMIN DEMO</span></div>
+          <div class="admin-grid"><div class="panel"><div class="panel-heading"><h3>Auction controls</h3><span class="muted">Select an auction</span></div><div class="field"><label for="adminAuction">Auction item</label><select id="adminAuction"></select></div><div class="admin-status" id="adminStatus"></div><div class="admin-actions"><button class="primary-btn" id="toggleAuction">Pause auction</button><button class="outline-btn" id="extendAuction">＋ Extend by 2 min</button><button class="outline-btn danger-outline" id="resetDemo">Reset demo data</button></div></div><div class="panel"><div class="panel-heading"><h3>Marketplace snapshot</h3><span class="muted">Live demo metrics</span></div><div class="metric-line"><span>Active auctions</span><strong id="adminActive">0</strong></div><div class="metric-line"><span>Total bids</span><strong id="adminBids">0</strong></div><div class="metric-line"><span>Registered bidders</span><strong id="adminBidders">0</strong></div><div class="metric-line"><span>Chat messages</span><strong id="adminMessages">0</strong></div><div class="admin-note">This is a front-end demonstration. Admin actions update local demo data only.</div></div></div>
+        </section>
+
+        <section class="page" id="page-reports">
+          <div class="page-title-row"><div><h1>Reports & analytics</h1><p class="muted">A quick overview of marketplace performance.</p></div><button class="primary-btn" id="exportCsv">↓ Export CSV</button></div>
+          <div class="stat-grid"><article class="stat-card"><span class="muted">Total bid value</span><strong id="reportValue">₹0</strong><small>Across demo auctions</small></article><article class="stat-card"><span class="muted">Average bids / lot</span><strong id="reportAverage">0</strong><small>Marketplace activity</small></article><article class="stat-card"><span class="muted">Top auction</span><strong class="top-auction-stat" id="reportTop">—</strong><small>By current bid</small></article><article class="stat-card"><span class="muted">Total participants</span><strong id="reportParticipants">0</strong><small>Across all lots</small></article></div>
+          <div class="panel report-panel"><div class="panel-heading"><div><h3>Bid activity by auction</h3><p class="muted">Current bid values in Indian rupees</p></div><span class="report-legend"><i></i> Current bid</span></div><div id="reportBars" class="report-bars"></div></div>
+        </section>
+        <footer class="footer">© 2026 LiveAuction. Built for a better way to bid. <span>Demo marketplace · No real payments</span></footer>
+      </div>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
